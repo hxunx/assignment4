@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18342f">
+  <title>SetReady | Band rehearsal planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">♫</span> SetReady<span class="brand-dot">.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#overview">Overview</a><a href="#setlist">Setlist</a><a href="#rehearsal">Rehearsal plan</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="overview" class="overview">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">FOR STUDENT BANDS</p>
+          <h1>Make every minute<br class="wide-only"> of rehearsal count.</h1>
+          <p>Track your songs, check how ready each one is, and build a rehearsal plan around the time you have.</p>
+          <a href="#setlist" class="hero-action">Build your setlist <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="record">
+            <div class="record-label"><span>SET</span><span>READY</span><i></i></div>
+          </div>
+          <div class="record-sleeve"><span>SESSION<br>NOTES</span><div></div><div></div><div></div><small>33⅓ RPM</small></div>
+        </div>
+      </div>
+      <div class="stats" aria-label="Setlist statistics" aria-live="polite">
+        <article><span class="stat-label">Songs in setlist</span><strong id="song-count">0</strong><span>All readiness levels</span></article>
+        <article><span class="stat-label">Stage-ready songs</span><strong id="ready-count">0</strong><span id="ready-caption">No songs yet</span></article>
+        <article><span class="stat-label">Requested practice</span><strong><span id="total-minutes">0</span><small> min</small></strong><span>Across your setlist</span></article>
+      </div>
+    </section>
+    <section id="setlist" class="section">
+      <div class="section-head">
+        <div><h2>Your setlist</h2><p>List the songs your band needs to rehearse.</p></div>
+      </div>
+      <div class="setlist-layout">
+        <article class="panel form-panel">
+          <h3 id="form-heading">Add a song</h3>
+          <form id="song-form">
+            <label for="song-title">Song title</label>
+            <input id="song-title" maxlength="80" placeholder="e.g. Midnight Drive" required>
+            <label for="song-readiness">Readiness</label>
+            <select id="song-readiness">
+              <option value="needs">Needs work</option><option value="practicing">Practicing</option><option value="ready">Ready</option>
+            </select>
+            <label for="song-minutes">Practice time (minutes)</label>
+            <input id="song-minutes" type="number" min="1" max="180" step="1" value="15" required>
+            <div class="form-actions"><button id="save-song" type="submit">Add song</button><button id="cancel-edit" type="button" class="secondary" hidden>Cancel</button></div>
+            <p id="song-message" class="feedback" role="status"></p>
+          </form>
+        </article>
+        <article class="panel songs-panel">
+          <div class="list-heading">
+            <h3>Song list <span id="visible-count" class="counter">0</span></h3>
+            <label class="filter-label" for="readiness-filter">Filter
+              <select id="readiness-filter"><option value="all">All songs</option><option value="needs">Needs work</option><option value="practicing">Practicing</option><option value="ready">Ready</option></select>
+            </label>
+          </div>
+          <div id="song-list" class="song-list"></div>
+          <p id="storage-message" class="storage-note" role="status">Your setlist is saved in this browser.</p>
+        </article>
+      </div>
+    </section>
+    <section id="rehearsal" class="section rehearsal-section">
+      <div class="section-head"><div><h2>Rehearsal plan</h2><p>Prioritize unfinished songs within your room booking.</p></div></div>
+      <div class="planner-layout">
+        <article class="panel form-panel">
+          <h3>Session settings</h3>
+          <form id="plan-form">
+            <label for="session-minutes">Available minutes</label>
+            <input id="session-minutes" type="number" min="1" max="360" step="1" value="60" required>
+            <p class="hint">Priority: Needs work → Practicing → Ready.</p>
+            <button type="submit">Generate plan</button>
+          </form>
+        </article>
+        <article class="panel schedule-panel" aria-live="polite">
+          <div class="list-heading"><h3>Session timeline</h3><span id="schedule-time" class="counter">—</span></div>
+          <div id="schedule"><div class="empty">Your rehearsal plan will appear here. Add songs and choose a time budget to get started.</div></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><strong>SetReady.</strong><span>Plan together. Play better.</span></div></footer>
+</body>
+</html>
