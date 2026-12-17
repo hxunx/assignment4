@@ -50,10 +50,8 @@ The planner sorts songs by readiness (Needs work → Practicing → Ready). For 
 
 ## Deployment
 
-- GitHub repository: **Pending upload.**
-- Vercel deployment URL: **Pending deployment.**
-
-To deploy, create a repository with these files at its root, import that repository into Vercel using the Other/static project preset, and deploy without a build step. After verifying the live website, replace the pending entries above with the actual URLs.
+- GitHub: https://github.com/hxunx/assignment4
+- Vercel: https://assignment4-mu-tan.vercel.app/
 
 ## Limitations
 
